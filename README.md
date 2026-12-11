@@ -29,7 +29,7 @@ for p in packages/apps/ImsServiceEntitlement packages/providers/ContactsKeysProv
 ```
 
 Камерный vendor `vendor/xiaomi/alioth-miuicamera` (проприетарные файлы MIUI-камеры) у автора
-закрыт и здесь не публикуется.
+закрыт и здесь не публикуется — но его можно приготовить самому: [CAMERA.md](CAMERA.md).
 
 ## Обновление с PixelOS
 
