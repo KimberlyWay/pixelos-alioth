@@ -1,0 +1,130 @@
+[
+ {
+  "path": "device/xiaomi/alioth",
+  "fork": "android_device_xiaomi_alioth",
+  "up": "Amiya-project/android_device_xiaomi_alioth",
+  "upbranch": "seventeen",
+  "base": "aa7cca0516c989334207570808dce0a348bf4639",
+  "tip": "7e6df68dfe803b9a88a960cf895615f073b78ddc"
+ },
+ {
+  "path": "device/xiaomi/alioth-miuicamera",
+  "fork": "android_device_xiaomi_alioth-miuicamera",
+  "up": "Amiya-project/android_device_xiaomi_alioth-miuicamera",
+  "upbranch": "seventeen",
+  "base": "b1259e5a9834193dd5a94d431d64e2528be789fd",
+  "tip": "8c888b2acc1fdc064c908a634668c5d7c00e353f"
+ },
+ {
+  "path": "device/xiaomi/sm8250-common",
+  "fork": "android_device_xiaomi_sm8250-common",
+  "up": "Amiya-project/android_device_xiaomi_sm8250-common",
+  "upbranch": "seventeen",
+  "base": "94f947ec41005617a3ecd1f86400e528d66d71df",
+  "tip": "cb70bfc7a6afabf0bdfd707eeebcddd812d55a23"
+ },
+ {
+  "path": "frameworks/base",
+  "fork": "android_frameworks_base",
+  "up": "PixelOS-AOSP/android_frameworks_base",
+  "upbranch": "seventeen",
+  "base": "1d1b7f8bdd3b157764b41d3ae7f2dd3746ee4189",
+  "tip": "9a0929d75bada5cfa88fee4e0f981d229a92dce5"
+ },
+ {
+  "path": "kernel/xiaomi/sm8250",
+  "fork": "android_kernel_xiaomi_sm8250",
+  "up": "Amiya-project/android_kernel_xiaomi_sm8250",
+  "upbranch": "seventeen",
+  "base": "cffc64d0d5616c2f3ac1389de308b4d5f2b3f0dc",
+  "tip": "a209cef9801564f6e3ba5f8dd8ad2f4f0edf1db2"
+ },
+ {
+  "path": "kernel/xiaomi/sm8250/KernelSU",
+  "fork": "BakaSU",
+  "up": "Baka-SU/BakaSU",
+  "upbranch": "main",
+  "base": "5785bdb8091304322f597f67d50e0b79f9815cb2",
+  "tip": "d965869edfbdc4f5ef4b4eb613a7aecd69bef210"
+ },
+ {
+  "path": "packages/apps/ColumbusService",
+  "fork": "android_packages_apps_ColumbusService",
+  "up": "PixelOS-AOSP/android_packages_apps_ColumbusService",
+  "upbranch": "seventeen",
+  "base": "ec1c0be9381f7ba0272bd021ad5f940675058823",
+  "tip": "d84fa9683610ebdfe057dade396dc0a6d028fdc8"
+ },
+ {
+  "path": "packages/apps/DolbyAtmos",
+  "fork": "android_packages_apps_DolbyAtmos",
+  "up": "PixelOS-AOSP/android_packages_apps_DolbyAtmos",
+  "upbranch": "seventeen",
+  "base": "13bbe61cf3e1046e3a1f0bda4719c321c953ce50",
+  "tip": "e4b83f291630e08e1ed874bf0cb7605bcd0199f6"
+ },
+ {
+  "path": "packages/apps/Settings",
+  "fork": "android_packages_apps_Settings",
+  "up": "PixelOS-AOSP/android_packages_apps_Settings",
+  "upbranch": "seventeen",
+  "base": "391118e516d264381f0e278e448693ff26dc3362",
+  "tip": "5d88bd801444e11b2c26bddffd45009c0cd79db0"
+ },
+ {
+  "path": "packages/modules/Uwb",
+  "fork": "android_packages_modules_Uwb",
+  "up": "PixelOS-AOSP/android_packages_modules_Uwb",
+  "upbranch": "seventeen",
+  "base": "980c421e23a8bcd527e1c5ab1891b57f78d9f2a3",
+  "tip": "51b58f139a9dba57ce08daf3530433f754fd9851"
+ },
+ {
+  "path": "packages/providers/BookmarkProvider",
+  "fork": "android_packages_providers_BookmarkProvider",
+  "up": "LineageOS/android_packages_providers_BookmarkProvider",
+  "upbranch": "lineage-24.0",
+  "base": "8cfd4be65fb59790b33c7b3d88bc7d2ac0dccb08",
+  "tip": "5577d34cf49a44b646e62bd1b48a72d83093a649"
+ },
+ {
+  "path": "packages/providers/CallLogProvider",
+  "fork": "android_packages_providers_CallLogProvider",
+  "up": "LineageOS/android_packages_providers_CallLogProvider",
+  "upbranch": "lineage-24.0",
+  "base": "1d4534e1a7dabcffa309799ee81ecf1ad427ae7d",
+  "tip": "5aab4e604e027607eef04dbcdd96dc16ed08ab49"
+ },
+ {
+  "path": "packages/services/Telephony",
+  "fork": "android_packages_services_Telephony",
+  "up": "PixelOS-AOSP/android_packages_services_Telephony",
+  "upbranch": "seventeen",
+  "base": "46affaa4183dc1f6ac1d64f553ae98a169afc2ae",
+  "tip": "424b99f176143cc42b635de8f8a25ad8c5cb87d9"
+ },
+ {
+  "path": "vendor/xiaomi/alioth",
+  "fork": "proprietary_vendor_xiaomi_alioth",
+  "up": "Amiya-project/proprietary_vendor_xiaomi_alioth",
+  "upbranch": "seventeen",
+  "base": "d03b912f1c91234aa9a14e81bee224e18648135f",
+  "tip": "f9128215643009905211e15cfa6c17d5817a5a15"
+ },
+ {
+  "path": "packages/apps/ImsServiceEntitlement",
+  "fork": null,
+  "up": "AOSP",
+  "upbranch": "",
+  "base": "fc19d81ab2f3cc7903766ff67cc47b2d6722daa6",
+  "tip": "4a492e81f212c2e870e3ee74ad8f4ada1ac8c04e"
+ },
+ {
+  "path": "packages/providers/ContactsKeysProvider",
+  "fork": null,
+  "up": "AOSP",
+  "upbranch": "",
+  "base": "f9df0eba9f0b22df6772ab1a3b381cb7529331bc",
+  "tip": "3dc62874c193b985f04f1190ff72cbbe9316064e"
+ }
+]

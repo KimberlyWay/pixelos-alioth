@@ -1,0 +1,69 @@
+From 4a492e81f212c2e870e3ee74ad8f4ada1ac8c04e Mon Sep 17 00:00:00 2001
+From: KimberlyWay <185510499+KimberlyWay@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 18:59:05 +0500
+Subject: [PATCH] ImsServiceEntitlement: Add local RU translation
+
+Upstream ships no values-ru variant in any language. Local stopgap;
+drop once upstream/crowdin ships an official RU translation.
+
+[alioth-local] Local RU translation (upstream ships none). Drop once PixelOS/Crowdin ships an official one.
+
+Change-Id: I582ee4fc463c9601605cfbe26eb44b9320bce2b0
+---
+ res/values-ru/strings.xml | 44 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 res/values-ru/strings.xml
+
+diff --git a/res/values-ru/strings.xml b/res/values-ru/strings.xml
+new file mode 100644
+index 0000000..ac39365
+--- /dev/null
++++ b/res/values-ru/strings.xml
+@@ -0,0 +1,44 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++    PixelOS alioth local translation (RU).
++
++    Upstream ships no values-ru variant of this file in any language. This is a local
++    stopgap; drop it once upstream/crowdin ships an official RU translation for the
++    same string names.
++
++    Copyright (C) 2021 Google Inc.
++
++    Licensed under the Apache License, Version 2.0 (the "License");
++    you may not use this file except in compliance with the License.
++    You may obtain a copy of the License at
++
++         http://www.apache.org/licenses/LICENSE-2.0
++
++    Unless required by applicable law or agreed to in writing, software
++    distributed under the License is distributed on an "AS IS" BASIS,
++    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++    See the License for the specific language governing permissions and
++    limitations under the License.
++-->
++
++<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
++    <string name="wfc_activation_error">Не удалось активировать Wi-Fi-звонки. Повторите попытку позже.</string>
++    <string name="address_update_error">Не удалось обновить текущий адрес для экстренных вызовов. Повторите попытку позже.</string>
++    <string name="show_terms_and_condition_error">Не удаётся показать условия использования оператора. Повторите попытку позже.</string>
++
++    <string name="emergency_address_app_label">Настройка оператора</string>
++    <string name="progress_text">Это может занять некоторое время</string>
++
++    <string name="failure_contact_carrier">Обратитесь к своему оператору связи, чтобы включить Wi-Fi-звонки.</string>
++
++    <!-- Strings for Carrier TOS Fragment -->
++    <string name="activate_title">Активация Wi-Fi-звонков</string>
++    <string name="cancel">Отмена</string>
++    <string name="tos_title">Условия использования</string>
++    <string name="tos_continue">Продолжить</string>
++
++    <!-- Strings for Emergency Address Fragment -->
++    <string name="e911_title">Информация для экстренных вызовов</string>
++
++    <string name="ok">ОК</string>
++</resources>
+-- 
+2.34.1
+

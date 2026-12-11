@@ -1,0 +1,31 @@
+From 3dc62874c193b985f04f1190ff72cbbe9316064e Mon Sep 17 00:00:00 2001
+From: KimberlyWay <185510499+KimberlyWay@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 19:03:51 +0500
+Subject: [PATCH] ContactsKeysProvider: Add local RU translation
+
+Upstream ships no values-ru variant in any language. Local stopgap;
+drop once upstream/crowdin ships an official RU translation.
+
+[alioth-local] Local RU translation (upstream ships none). Drop once PixelOS/Crowdin ships an official one.
+
+Change-Id: I7c840d2fec57885c517bf4c50d97c78fbfd7858d
+---
+ res/values-ru/strings.xml | 6 ++++++
+ 1 file changed, 6 insertions(+)
+ create mode 100644 res/values-ru/strings.xml
+
+diff --git a/res/values-ru/strings.xml b/res/values-ru/strings.xml
+new file mode 100644
+index 0000000..3ff8141
+--- /dev/null
++++ b/res/values-ru/strings.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- PixelOS alioth local RU translation; drop once upstream ships one. -->
++<resources>
++    <string name="sharedUserLabel">Системные приложения Android</string>
++    <string name="app_label">Хранилище ContactsKeys</string>
++</resources>
+-- 
+2.34.1
+

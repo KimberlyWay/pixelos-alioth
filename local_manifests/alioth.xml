@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PixelOS 17 for POCO F3 (alioth): put this file into .repo/local_manifests/ of a PixelOS
+  "seventeen" checkout. Every project below is upstream plus our commits on branch alioth-17
+  (see OUR_PATCHES.md). Exact state of a released build: tag alioth-buildNN in each fork.
+-->
+<manifest>
+  <remote name="kw" fetch="https://github.com/KimberlyWay" revision="refs/heads/alioth-17" />
+  <remote name="amiya" fetch="https://github.com/Amiya-project" revision="refs/heads/seventeen" />
+
+  <!-- Device, kernel, vendor (Amiya-project / Tkiliay base) -->
+  <project path="device/xiaomi/alioth" name="android_device_xiaomi_alioth" remote="kw" />
+  <project path="device/xiaomi/sm8250-common" name="android_device_xiaomi_sm8250-common" remote="kw" />
+  <project path="device/xiaomi/alioth-miuicamera" name="android_device_xiaomi_alioth-miuicamera" remote="kw" />
+  <project path="kernel/xiaomi/sm8250" name="android_kernel_xiaomi_sm8250" remote="kw" />
+  <project path="kernel/xiaomi/sm8250/KernelSU" name="BakaSU" remote="kw" />
+  <project path="vendor/xiaomi/alioth" name="proprietary_vendor_xiaomi_alioth" remote="kw" />
+  <project path="vendor/xiaomi/sm8250-common" name="proprietary_vendor_xiaomi_sm8250-common" remote="amiya" revision="1e08f4d2c80ab84cfedc30149d3b5f28a4a12bf8" />
+  <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="amiya" revision="d8cf2f4b5686dbdf4a7c72af8a982c688d490680" />
+  <!-- vendor/xiaomi/alioth-miuicamera (MIUI camera blobs) is not public upstream and is not
+       published here; it has to be obtained separately. -->
+
+  <!-- PixelOS projects with our commits -->
+  <remove-project name="PixelOS-AOSP/android_frameworks_base" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="kw" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <remove-project name="PixelOS-AOSP/android_packages_apps_Settings" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="kw" groups="pdk-cw-tvc,pdk-fs,sysui-studio" />
+  <remove-project name="PixelOS-AOSP/android_packages_services_Telephony" />
+  <project path="packages/services/Telephony" name="android_packages_services_Telephony" remote="kw" groups="pdk-cw-fs,pdk-fs" />
+  <remove-project name="PixelOS-AOSP/android_packages_apps_DolbyAtmos" />
+  <project path="packages/apps/DolbyAtmos" name="android_packages_apps_DolbyAtmos" remote="kw" />
+  <remove-project name="PixelOS-AOSP/android_packages_apps_ColumbusService" />
+  <project path="packages/apps/ColumbusService" name="android_packages_apps_ColumbusService" remote="kw" />
+  <remove-project name="PixelOS-AOSP/android_packages_modules_Uwb" />
+  <project path="packages/modules/Uwb" name="android_packages_modules_Uwb" remote="kw" groups="pdk-cw-fs,pdk-fs" />
+
+  <!-- AOSP projects with our commits -->
+  <remove-project name="platform/packages/providers/BookmarkProvider" />
+  <project path="packages/providers/BookmarkProvider" name="android_packages_providers_BookmarkProvider" remote="kw" groups="pdk-fs" />
+  <remove-project name="platform/packages/providers/CallLogProvider" />
+  <project path="packages/providers/CallLogProvider" name="android_packages_providers_CallLogProvider" remote="kw" groups="pdk-fs" />
+  <!-- packages/apps/ImsServiceEntitlement and packages/providers/ContactsKeysProvider:
+       no GitHub mirror, apply patches/<path>/*.patch with git am. -->
+</manifest>
