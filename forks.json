@@ -29,7 +29,7 @@
   "up": "PixelOS-AOSP/android_frameworks_base",
   "upbranch": "seventeen",
   "base": "1d1b7f8bdd3b157764b41d3ae7f2dd3746ee4189",
-  "tip": "9a0929d75bada5cfa88fee4e0f981d229a92dce5"
+  "tip": "eb406c01a793ed1497fe3682752bd2d4aaa3e2c7"
  },
  {
   "path": "kernel/xiaomi/sm8250",
@@ -69,7 +69,7 @@
   "up": "PixelOS-AOSP/android_packages_apps_Settings",
   "upbranch": "seventeen",
   "base": "391118e516d264381f0e278e448693ff26dc3362",
-  "tip": "5d88bd801444e11b2c26bddffd45009c0cd79db0"
+  "tip": "345589002990aaa490537c32db7cb9ecf74cd222"
  },
  {
   "path": "packages/modules/Uwb",

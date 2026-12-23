@@ -7,6 +7,16 @@
 Personal PixelOS 17 build for POCO F3 (alioth): official PixelOS plus a small set of our
 own commits, all listed in [OUR_PATCHES.md](OUR_PATCHES.md).
 
+## Две ветки
+
+| Android | Ветка в форках | Манифест PixelOS | Наш манифест | Список правок |
+|---|---|---|---|---|
+| 17.0 (build 22) | `alioth-17` | `seventeen` | [`local_manifests/`](local_manifests/alioth.xml) | [OUR_PATCHES.md](OUR_PATCHES.md) |
+| 17.2, QPR2 (build 23, тестовая) | `alioth-17-qpr2` | `seventeen-qpr2` | [`local_manifests-qpr2/`](local_manifests-qpr2/alioth.xml) | [OUR_PATCHES_QPR2.md](OUR_PATCHES_QPR2.md) |
+
+Официальной QPR2 для alioth пока нет: device, common и kernel взяты из ветки 17.0. Правка «мощность
+зарядки на экране блокировки» перенесена на QPR2 после build 23 (тег `alioth-build23` её не содержит) и в составе сборки ещё не проверялась.
+
 ## Как устроено
 
 - Каждый репозиторий с нашими правками — форк upstream под `KimberlyWay`, ветка **`alioth-17`**:
@@ -31,6 +41,10 @@ for p in packages/apps/ImsServiceEntitlement packages/providers/ContactsKeysProv
 Камерный vendor `vendor/xiaomi/alioth-miuicamera` (проприетарные файлы MIUI-камеры) у автора
 закрыт и здесь не публикуется — но его можно приготовить самому: [CAMERA.md](CAMERA.md).
 
+Для QPR2 то же самое, но `-b seventeen-qpr2`, `local_manifests-qpr2/alioth.xml` и `patches-qpr2/`.
+Анализу исходников QPR2 на ПК с 32 ГБ памяти не хватает даже 32 ГБ подкачки; помогает
+`export SOONG_INCREMENTAL_ANALYSIS=false GOMEMLIMIT=26GiB SOONG_NINJA=ninja`.
+
 ## Обновление с PixelOS
 
 1. `repo sync` подтягивает новый upstream.
@@ -38,7 +52,7 @@ for p in packages/apps/ImsServiceEntitlement packages/providers/ContactsKeysProv
    `git fetch <upstream> seventeen && git rebase --onto FETCH_HEAD <старая база> alioth-17`.
    Конфликт может быть только в наших коммитах — сразу видно, в каком.
 3. Если PixelOS сделал то же самое сам — наш коммит удаляется, берём их решение.
-4. `GHTOK=<токен> python3 scripts/sync_forks.py --tag alioth-buildNN` заливает ветки, ставит тег
+4. `GHTOK=<токен> python3 scripts/sync_forks.py [--qpr2] --tag alioth-buildNN` заливает ветки, ставит тег
    и обновляет [OUR_PATCHES.md](OUR_PATCHES.md). Скрипт откажется заливать коммит без метки
    `[alioth-local]` или с чужим адресом почты.
 

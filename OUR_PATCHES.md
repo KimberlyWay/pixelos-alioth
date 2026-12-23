@@ -1,6 +1,6 @@
 # Наши правки поверх PixelOS / Our patches on top of PixelOS
 
-Всего: **26** коммитов в **16** репозиториях. Каждый помечен `[alioth-local]` и говорит, когда его убрать. / Every commit is labelled `[alioth-local]` and says when to drop it.
+Всего: **28** коммитов в **16** репозиториях. Каждый помечен `[alioth-local]` и говорит, когда его убрать. / Every commit is labelled `[alioth-local]` and says when to drop it.
 
 Сгенерировано `scripts/sync_forks.py`, руками не править. / Generated, do not edit.
 
@@ -45,6 +45,8 @@
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/jacksproject/android_frameworks_base
 - [`9a0929d75`](https://github.com/KimberlyWay/android_frameworks_base/commit/9a0929d75bada5cfa88fee4e0f981d229a92dce5) **BatteryEventService: Add WakeLock and BATTERY_LEVEL_CHANGED support** (автор: kleidione Freitas)  
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/jacksproject/android_frameworks_base
+- [`eb406c01a`](https://github.com/KimberlyWay/android_frameworks_base/commit/eb406c01a793ed1497fe3682752bd2d4aaa3e2c7) **SystemUI: Show charging power and battery temperature on lock screen**  
+  Our feature on top of PixelOS, idea and setting key from crDroid/Evolution X "lockscreen_battery_info", reimplemented with the real battery current. Drop if PixelOS ships an equivalent.
 
 ## `kernel/xiaomi/sm8250`
 
@@ -95,6 +97,8 @@
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/Evolution-X/packages_apps_Settings
 - [`5d88bd801`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/5d88bd801444e11b2c26bddffd45009c0cd79db0) **Settings: Fix battery widget not updating in real time** (автор: kleidione Freitas)  
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/Evolution-X/packages_apps_Settings
+- [`345589002`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/345589002990aaa490537c32db7cb9ecf74cd222) **Settings: Add lock screen charging details toggle**  
+  Our feature on top of PixelOS, pairs with the SystemUI commit "Show charging power and battery temperature on lock screen" in frameworks/base. Drop together with it.
 
 ## `packages/modules/Uwb`
 

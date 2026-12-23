@@ -1,0 +1,122 @@
+[
+ {
+  "path": "device/xiaomi/alioth",
+  "fork": "android_device_xiaomi_alioth",
+  "up": "Amiya-project/android_device_xiaomi_alioth",
+  "upbranch": "seventeen",
+  "base": "aa7cca0516c989334207570808dce0a348bf4639",
+  "tip": "7e6df68dfe803b9a88a960cf895615f073b78ddc"
+ },
+ {
+  "path": "device/xiaomi/alioth-miuicamera",
+  "fork": "android_device_xiaomi_alioth-miuicamera",
+  "up": "Amiya-project/android_device_xiaomi_alioth-miuicamera",
+  "upbranch": "seventeen",
+  "base": "b1259e5a9834193dd5a94d431d64e2528be789fd",
+  "tip": "8c888b2acc1fdc064c908a634668c5d7c00e353f"
+ },
+ {
+  "path": "device/xiaomi/sm8250-common",
+  "fork": "android_device_xiaomi_sm8250-common",
+  "up": "Amiya-project/android_device_xiaomi_sm8250-common",
+  "upbranch": "seventeen",
+  "base": "94f947ec41005617a3ecd1f86400e528d66d71df",
+  "tip": "cb70bfc7a6afabf0bdfd707eeebcddd812d55a23"
+ },
+ {
+  "path": "frameworks/base",
+  "fork": "android_frameworks_base",
+  "up": "PixelOS-AOSP/android_frameworks_base",
+  "upbranch": "seventeen-qpr2",
+  "base": "ec8f3f4e679e4c964840182c1c6fa8b83aa8bca6",
+  "tip": "00369e652a61777d15d1b9a258df82ee00612ecf"
+ },
+ {
+  "path": "kernel/xiaomi/sm8250",
+  "fork": "android_kernel_xiaomi_sm8250",
+  "up": "Amiya-project/android_kernel_xiaomi_sm8250",
+  "upbranch": "seventeen",
+  "base": "cffc64d0d5616c2f3ac1389de308b4d5f2b3f0dc",
+  "tip": "a209cef9801564f6e3ba5f8dd8ad2f4f0edf1db2"
+ },
+ {
+  "path": "kernel/xiaomi/sm8250/KernelSU",
+  "fork": "BakaSU",
+  "up": "Baka-SU/BakaSU",
+  "upbranch": "main",
+  "base": "5785bdb8091304322f597f67d50e0b79f9815cb2",
+  "tip": "d965869edfbdc4f5ef4b4eb613a7aecd69bef210"
+ },
+ {
+  "path": "packages/apps/ColumbusService",
+  "fork": "android_packages_apps_ColumbusService",
+  "up": "PixelOS-AOSP/android_packages_apps_ColumbusService",
+  "upbranch": "seventeen-qpr2",
+  "base": "ee874cfcd58f4e26cee84d8b352f8d78dc103804",
+  "tip": "c18aabe33581900c92ea75e1cb47e0119049efea"
+ },
+ {
+  "path": "packages/apps/DolbyAtmos",
+  "fork": "android_packages_apps_DolbyAtmos",
+  "up": "PixelOS-AOSP/android_packages_apps_DolbyAtmos",
+  "upbranch": "seventeen-qpr2",
+  "base": "cb766d3688ed97eb14362699c239bbade33f3502",
+  "tip": "5f01791370eee6a3749541b42d329d9238a77658"
+ },
+ {
+  "path": "packages/apps/Settings",
+  "fork": "android_packages_apps_Settings",
+  "up": "PixelOS-AOSP/android_packages_apps_Settings",
+  "upbranch": "seventeen-qpr2",
+  "base": "b803b39482ca3ba43baa95c8d1284805d3864b13",
+  "tip": "80d8a69ec4caf08336f5f1b3c86bee9f9d9361dc"
+ },
+ {
+  "path": "packages/modules/Uwb",
+  "fork": "android_packages_modules_Uwb",
+  "up": "AOSP",
+  "upbranch": "",
+  "base": "3a857c27a5bac56fed4aba151248dbe6de87b8e4",
+  "tip": "85f9791113241c997528961633ae904bd67a6bf6"
+ },
+ {
+  "path": "packages/providers/BookmarkProvider",
+  "fork": "android_packages_providers_BookmarkProvider",
+  "up": "LineageOS/android_packages_providers_BookmarkProvider",
+  "upbranch": "lineage-24.0",
+  "base": "8cfd4be65fb59790b33c7b3d88bc7d2ac0dccb08",
+  "tip": "983ee9929832e8128b798022a89ebca8e66b10e4"
+ },
+ {
+  "path": "packages/providers/CallLogProvider",
+  "fork": "android_packages_providers_CallLogProvider",
+  "up": "LineageOS/android_packages_providers_CallLogProvider",
+  "upbranch": "lineage-24.0",
+  "base": "bb6383ac1908b64e6ffe4bdda1df42d0f4fff8ab",
+  "tip": "26b99ef5f5bf41bef8871823e9377252ad85ecbc"
+ },
+ {
+  "path": "vendor/xiaomi/alioth",
+  "fork": "proprietary_vendor_xiaomi_alioth",
+  "up": "Amiya-project/proprietary_vendor_xiaomi_alioth",
+  "upbranch": "seventeen-qpr2",
+  "base": "6e342f306bfbf6cdfe0814583d9ef81f0c3a7726",
+  "tip": "116b895083d5702f006deea64a4cc5ffc530ab44"
+ },
+ {
+  "path": "packages/apps/ImsServiceEntitlement",
+  "fork": null,
+  "up": "AOSP",
+  "upbranch": "",
+  "base": "a21851c6cf80102c9ce23604e806bc03a07f2af1",
+  "tip": "e48b104ad33b7eb40ef8d60ab64c2e0176186976"
+ },
+ {
+  "path": "packages/providers/ContactsKeysProvider",
+  "fork": null,
+  "up": "AOSP",
+  "upbranch": "",
+  "base": "f9df0eba9f0b22df6772ab1a3b381cb7529331bc",
+  "tip": "26bbd20c1f6bee38a80aa3c9c6ee85539b3d44ca"
+ }
+]

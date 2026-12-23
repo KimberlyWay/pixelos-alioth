@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Publish our commits and regenerate the list of our patches.
 
-usage: GHTOK=<token> python3 scripts/sync_forks.py [--tag alioth-buildNN] [--dry-run]
+usage: GHTOK=<token> python3 scripts/sync_forks.py [--qpr2] [--tag alioth-buildNN] [--dry-run]
+
+--qpr2: branch alioth-17-qpr2, forks-qpr2.json, OUR_PATCHES_QPR2.md, patches-qpr2/ (Android 17 QPR2)
+instead of alioth-17, forks.json, OUR_PATCHES.md, patches/ (Android 17.0).
 
 For every project in forks.json:
   * our commits = commits on branch alioth-17 above the first commit not committed by us
@@ -17,8 +20,11 @@ import json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TREE = os.environ.get('TREE', os.path.expanduser('~/android/pixelos'))
-ME, NOREPLY, BR = 'KimberlyWay', '185510499+KimberlyWay@users.noreply.github.com', 'alioth-17'
 args = sys.argv[1:]
+Q = '--qpr2' in args
+ME, NOREPLY = 'KimberlyWay', '185510499+KimberlyWay@users.noreply.github.com'
+BR, LIST, MD, PDIR = (('alioth-17-qpr2', 'forks-qpr2.json', 'OUR_PATCHES_QPR2.md', 'patches-qpr2') if Q
+                      else ('alioth-17', 'forks.json', 'OUR_PATCHES.md', 'patches'))
 TAG = args[args.index('--tag') + 1] if '--tag' in args else None
 DRY = '--dry-run' in args
 
@@ -41,7 +47,7 @@ def ours(path):
     raise SystemExit(f'{path}: no upstream base within 200 commits')
 
 
-forks = json.load(open(os.path.join(ROOT, 'forks.json')))
+forks = json.load(open(os.path.join(ROOT, LIST)))
 problems = []
 for f in forks:
     f['base'], cs = ours(f['path'])
@@ -68,7 +74,22 @@ if not DRY:
     ask.write('#!/bin/sh\necho "$GHTOK"\n'); ask.close(); os.chmod(ask.name, 0o700)
 env = {'GIT_ASKPASS': ask.name if ask else '', 'GIT_TERMINAL_PROMPT': '0'}
 
+def ensure_branch(fork, base):
+    """New branch in the fork at the upstream commit, so that only our commits have to be sent."""
+    import urllib.request, urllib.error
+    req = urllib.request.Request(f'https://api.github.com/repos/{ME}/{fork}/git/refs', method='POST',
+                                 data=json.dumps({'ref': f'refs/heads/{BR}', 'sha': base}).encode(),
+                                 headers={'Authorization': f'Bearer {tok}', 'User-Agent': 'sync_forks'})
+    try:
+        urllib.request.urlopen(req, timeout=60).read()
+    except urllib.error.HTTPError as e:
+        if b'already exists' not in e.read():
+            print(f'  {fork}: GitHub does not know the base {base[:9]} (HTTP {e.code})')
+
+
 for f in forks:
+    if f['fork'] and not DRY:
+        ensure_branch(f['fork'], f['base'])
     if f['fork']:
         refs = [f'refs/heads/{BR}:refs/heads/{BR}']
         if TAG:
@@ -82,7 +103,7 @@ for f in forks:
                                capture_output=True, text=True, env={**os.environ, **env})
             print(f'{f["path"]}: {"OK" if r.returncode == 0 else "FAILED " + r.stderr.strip()[-200:]}')
     else:
-        d = os.path.join(ROOT, 'patches', f['path'].replace('/', '_'))
+        d = os.path.join(ROOT, PDIR, f['path'].replace('/', '_'))
         os.makedirs(d, exist_ok=True)
         for old in os.listdir(d):
             os.remove(os.path.join(d, old))
@@ -98,7 +119,7 @@ L = ['# Наши правки поверх PixelOS / Our patches on top of Pixel
      'Сгенерировано `scripts/sync_forks.py`, руками не править. / Generated, do not edit.', '']
 for f in forks:
     where = (f'[{ME}/{f["fork"]}](https://github.com/{ME}/{f["fork"]}/commits/{BR}) (ветка `{BR}`)'
-             if f['fork'] else f'патчи в `patches/{f["path"].replace("/", "_")}/`')
+             if f['fork'] else f'патчи в `{PDIR}/{f["path"].replace("/", "_")}/`')
     L += [f'## `{f["path"]}`', '', f'- Где: {where}',
           f'- Поверх: `{f["up"]}` {("ветка `" + f["upbranch"] + "`, ") if f.get("upbranch") else ""}коммит `{f["base"][:12]}`', '']
     for c in f['commits']:
@@ -107,9 +128,9 @@ for f in forks:
         by = '' if c['author'] == ME else f' (автор: {c["author"]})'
         L.append(f'- {sha} **{c["subject"]}**{by}  \n  {c["label"]}')
     L.append('')
-open(os.path.join(ROOT, 'OUR_PATCHES.md'), 'w').write('\n'.join(L))
+open(os.path.join(ROOT, MD), 'w').write('\n'.join(L))
 for f in forks:
     f.pop('commits', None)
-json.dump(forks, open(os.path.join(ROOT, 'forks.json'), 'w'), indent=1)
-open(os.path.join(ROOT, 'forks.json'), 'a').write('\n')
-print(f'OUR_PATCHES.md: {total} commits in {len(forks)} projects')
+json.dump(forks, open(os.path.join(ROOT, LIST), 'w'), indent=1)
+open(os.path.join(ROOT, LIST), 'a').write('\n')
+print(f'{MD}: {total} commits in {len(forks)} projects')
