@@ -1,6 +1,6 @@
 # Наши правки поверх PixelOS / Our patches on top of PixelOS
 
-Всего: **27** коммитов в **15** репозиториях. Каждый помечен `[alioth-local]` и говорит, когда его убрать. / Every commit is labelled `[alioth-local]` and says when to drop it.
+Всего: **30** коммитов в **15** репозиториях. Каждый помечен `[alioth-local]` и говорит, когда его убрать. / Every commit is labelled `[alioth-local]` and says when to drop it.
 
 Сгенерировано `scripts/sync_forks.py`, руками не править. / Generated, do not edit.
 
@@ -33,6 +33,8 @@
 
 - [`cb70bfc7a`](https://github.com/KimberlyWay/android_device_xiaomi_sm8250-common/commit/cb70bfc7a6afabf0bdfd707eeebcddd812d55a23) **parts: Add local RU translation for device-parts settings (thermal, touch, VPP, display)**  
   Local RU translation (upstream ships none). Drop once PixelOS/Crowdin ships an official one.
+- [`ee8d302cb`](https://github.com/KimberlyWay/android_device_xiaomi_sm8250-common/commit/ee8d302cb5564e0c0c41c20e45b3d38529377e2a) **sm8250-common: Report 5.15 to the BPF loader**  
+  QPR2 boot fix. Drop when the device tree upstream raises the version itself.
 
 ## `frameworks/base`
 
@@ -45,7 +47,7 @@
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/jacksproject/android_frameworks_base
 - [`7a1f9cc0a`](https://github.com/KimberlyWay/android_frameworks_base/commit/7a1f9cc0aed3d1a49b94be4030b91a0c53d4327b) **BatteryEventService: Add WakeLock and BATTERY_LEVEL_CHANGED support** (автор: kleidione Freitas)  
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/jacksproject/android_frameworks_base
-- [`00369e652`](https://github.com/KimberlyWay/android_frameworks_base/commit/00369e652a61777d15d1b9a258df82ee00612ecf) **SystemUI: Show charging power and battery temperature on lock screen**  
+- [`2eb1d9253`](https://github.com/KimberlyWay/android_frameworks_base/commit/2eb1d9253c2a5a0e9c7bea18c97dfd7365a0c254) **SystemUI: Show charging power and battery temperature on lock screen**  
   Our feature on top of PixelOS, idea and setting key from crDroid/Evolution X "lockscreen_battery_info", reimplemented with the real battery current. Drop if PixelOS ships an equivalent.
 
 ## `kernel/xiaomi/sm8250`
@@ -61,6 +63,10 @@
   Battery cycle counter safeguards. Drop if the upstream kernel takes them.
 - [`a209cef98`](https://github.com/KimberlyWay/android_kernel_xiaomi_sm8250/commit/a209cef9801564f6e3ba5f8dd8ad2f4f0edf1db2) **kernelsu: Integrate BakaSU with manual hooks, enable CFI**  
   Built-in root (KernelSU/BakaSU, source in KimberlyWay/BakaSU branch alioth-17 at kernel/xiaomi/sm8250/KernelSU) and CFI. Keep while we want built-in root.
+- [`5fc47b05f`](https://github.com/KimberlyWay/android_kernel_xiaomi_sm8250/commit/5fc47b05f3831f849a42f16adbcec0fe751c0785) **bpf: Allow bpf_get_netns_cookie in SOCK_OPS and CGROUP_SOCKOPT**  
+  5.15 BPF features for Android 17 QPR2. Drop when the upstream kernel tree gets the same backports.
+- [`b00a1fea1`](https://github.com/KimberlyWay/android_kernel_xiaomi_sm8250/commit/b00a1fea194617001629663bb2baab8dcd1f0328) **BACKPORT: binder: frozen notification**  
+  Tested in QEMU with KASAN: protocol, dead target and a freeze/unfreeze stress test.
 
 ## `kernel/xiaomi/sm8250/KernelSU`
 

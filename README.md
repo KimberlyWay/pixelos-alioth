@@ -12,10 +12,18 @@ own commits, all listed in [OUR_PATCHES.md](OUR_PATCHES.md).
 | Android | Ветка в форках | Манифест PixelOS | Наш манифест | Список правок |
 |---|---|---|---|---|
 | 17.0 (build 22) | `alioth-17` | `seventeen` | [`local_manifests/`](local_manifests/alioth.xml) | [OUR_PATCHES.md](OUR_PATCHES.md) |
-| 17.2, QPR2 (build 23, тестовая) | `alioth-17-qpr2` | `seventeen-qpr2` | [`local_manifests-qpr2/`](local_manifests-qpr2/alioth.xml) | [OUR_PATCHES_QPR2.md](OUR_PATCHES_QPR2.md) |
+| 17.2, QPR2 (build 25) | `alioth-17-qpr2` | `seventeen-qpr2` | [`local_manifests-qpr2/`](local_manifests-qpr2/alioth.xml) | [OUR_PATCHES_QPR2.md](OUR_PATCHES_QPR2.md) |
 
-Официальной QPR2 для alioth пока нет: device, common и kernel взяты из ветки 17.0. Правка «мощность
-зарядки на экране блокировки» перенесена на QPR2 после build 23 (тег `alioth-build23` её не содержит) и в составе сборки ещё не проверялась.
+Официальной QPR2 для alioth пока нет: device, common и kernel взяты из ветки 17.0.
+
+**17.2 на ядре 4.19.** QPR2 требует от ядра того, чего в 4.19 нет. Без этих трёх коммитов телефон уходит в бутлуп:
+
+- `kernel/xiaomi/sm8250`: `bpf_get_netns_cookie` для SOCK_OPS и CGROUP_SOCKOPT;
+- `device/xiaomi/sm8250-common`: `ro.bpf.kver_override=5.15.189` (работает только вместе с предыдущим);
+- `kernel/xiaomi/sm8250`: бэкпорт «binder: frozen notification» из android12-5.10.
+
+⚠️ Тег `alioth-build23` этих коммитов не содержит и **не загружается**. Берите `alioth-build25`: она загрузилась на телефоне 25.12.2026.
+Известная проблема build 25: MIUI-камера падает, исправление готовится.
 
 ## Как устроено
 

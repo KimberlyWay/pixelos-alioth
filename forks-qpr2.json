@@ -21,7 +21,7 @@
   "up": "Amiya-project/android_device_xiaomi_sm8250-common",
   "upbranch": "seventeen",
   "base": "94f947ec41005617a3ecd1f86400e528d66d71df",
-  "tip": "cb70bfc7a6afabf0bdfd707eeebcddd812d55a23"
+  "tip": "ee8d302cb5564e0c0c41c20e45b3d38529377e2a"
  },
  {
   "path": "frameworks/base",
@@ -29,7 +29,7 @@
   "up": "PixelOS-AOSP/android_frameworks_base",
   "upbranch": "seventeen-qpr2",
   "base": "ec8f3f4e679e4c964840182c1c6fa8b83aa8bca6",
-  "tip": "00369e652a61777d15d1b9a258df82ee00612ecf"
+  "tip": "2eb1d9253c2a5a0e9c7bea18c97dfd7365a0c254"
  },
  {
   "path": "kernel/xiaomi/sm8250",
@@ -37,7 +37,7 @@
   "up": "Amiya-project/android_kernel_xiaomi_sm8250",
   "upbranch": "seventeen",
   "base": "cffc64d0d5616c2f3ac1389de308b4d5f2b3f0dc",
-  "tip": "a209cef9801564f6e3ba5f8dd8ad2f4f0edf1db2"
+  "tip": "b00a1fea194617001629663bb2baab8dcd1f0328"
  },
  {
   "path": "kernel/xiaomi/sm8250/KernelSU",
