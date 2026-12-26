@@ -12,7 +12,7 @@ own commits, all listed in [OUR_PATCHES.md](OUR_PATCHES.md).
 | Android | Ветка в форках | Манифест PixelOS | Наш манифест | Список правок |
 |---|---|---|---|---|
 | 17.0 (build 22) | `alioth-17` | `seventeen` | [`local_manifests/`](local_manifests/alioth.xml) | [OUR_PATCHES.md](OUR_PATCHES.md) |
-| 17.2, QPR2 (build 26) | `alioth-17-qpr2` | `seventeen-qpr2` | [`local_manifests-qpr2/`](local_manifests-qpr2/alioth.xml) | [OUR_PATCHES_QPR2.md](OUR_PATCHES_QPR2.md) |
+| 17.2, QPR2 (build 27) | `alioth-17-qpr2` | `seventeen-qpr2` | [`local_manifests-qpr2/`](local_manifests-qpr2/alioth.xml) | [OUR_PATCHES_QPR2.md](OUR_PATCHES_QPR2.md) |
 
 Официальной QPR2 для alioth пока нет: device, common и kernel взяты из ветки 17.0.
 
