@@ -12,7 +12,7 @@ own commits, all listed in [OUR_PATCHES.md](OUR_PATCHES.md).
 | Android | Ветка в форках | Манифест PixelOS | Наш манифест | Список правок |
 |---|---|---|---|---|
 | 17.0 (build 22) | `alioth-17` | `seventeen` | [`local_manifests/`](local_manifests/alioth.xml) | [OUR_PATCHES.md](OUR_PATCHES.md) |
-| 17.2, QPR2 (build 25) | `alioth-17-qpr2` | `seventeen-qpr2` | [`local_manifests-qpr2/`](local_manifests-qpr2/alioth.xml) | [OUR_PATCHES_QPR2.md](OUR_PATCHES_QPR2.md) |
+| 17.2, QPR2 (build 26) | `alioth-17-qpr2` | `seventeen-qpr2` | [`local_manifests-qpr2/`](local_manifests-qpr2/alioth.xml) | [OUR_PATCHES_QPR2.md](OUR_PATCHES_QPR2.md) |
 
 Официальной QPR2 для alioth пока нет: device, common и kernel взяты из ветки 17.0.
 
@@ -22,8 +22,8 @@ own commits, all listed in [OUR_PATCHES.md](OUR_PATCHES.md).
 - `device/xiaomi/sm8250-common`: `ro.bpf.kver_override=5.15.189` (работает только вместе с предыдущим);
 - `kernel/xiaomi/sm8250`: бэкпорт «binder: frozen notification» из android12-5.10.
 
-⚠️ Тег `alioth-build23` этих коммитов не содержит и **не загружается**. Берите `alioth-build25`: она загрузилась на телефоне 25.12.2026.
-Известная проблема build 25: MIUI-камера падает, исправление готовится.
+⚠️ Тег `alioth-build23` этих коммитов не содержит и **не загружается**. Берите `alioth-build26` или новее.
+Build 25 загрузилась на телефоне 25.12.2026, но в ней падала MIUI-камера; в build 26 это исправлено.
 
 ## Как устроено
 

@@ -1,6 +1,6 @@
 # Наши правки поверх PixelOS / Our patches on top of PixelOS
 
-Всего: **30** коммитов в **15** репозиториях. Каждый помечен `[alioth-local]` и говорит, когда его убрать. / Every commit is labelled `[alioth-local]` and says when to drop it.
+Всего: **34** коммитов в **16** репозиториях. Каждый помечен `[alioth-local]` и говорит, когда его убрать. / Every commit is labelled `[alioth-local]` and says when to drop it.
 
 Сгенерировано `scripts/sync_forks.py`, руками не править. / Generated, do not edit.
 
@@ -17,6 +17,8 @@
   Own OTA updater feed. Keep while we publish our own builds.
 - [`7e6df68df`](https://github.com/KimberlyWay/android_device_xiaomi_alioth/commit/7e6df68dfe803b9a88a960cf895615f073b78ddc) **alioth: Retain color service lookup for calibrated display modes**  
   Display calibration support. Drop if the device tree upstream ships the same fix.
+- [`39eb3aad3`](https://github.com/KimberlyWay/android_device_xiaomi_alioth/commit/39eb3aad31cb513a46d35b6bcbcb8c20980e6e98) **alioth: Add classic Monet presets and Sand to the colour list**  
+  PixelThemesStub2025 dropped the seven RAINBOW presets of AOSP ThemesStub. Rebuild the resource-only stub from it with those presets and a sand one that follows the Android 12.1 tile colours; the picker is unchanged. Personal preference, keep; regenerate with themes/generate.py when the prebuilt changes.
 
 ## `device/xiaomi/alioth-miuicamera`
 
@@ -25,6 +27,8 @@
 
 - [`8c888b2ac`](https://github.com/KimberlyWay/android_device_xiaomi_alioth-miuicamera/commit/8c888b2acc1fdc064c908a634668c5d7c00e353f) **alioth-miuicamera: Use our camera launcher icons**  
   Camera launcher icon of our choice. Drop to return to the upstream icon.
+- [`2847930e1`](https://github.com/KimberlyWay/android_device_xiaomi_alioth-miuicamera/commit/2847930e1f1572b1a248b1c12a73ed156067306b) **alioth-miuicamera: Fix camera crash on Android 17 QPR2**  
+  QPR2 camera fix. Drop when the upstream camera tree supports QPR2.
 
 ## `device/xiaomi/sm8250-common`
 
@@ -39,15 +43,15 @@
 ## `frameworks/base`
 
 - Где: [KimberlyWay/android_frameworks_base](https://github.com/KimberlyWay/android_frameworks_base/commits/alioth-17-qpr2) (ветка `alioth-17-qpr2`)
-- Поверх: `PixelOS-AOSP/android_frameworks_base` ветка `seventeen-qpr2`, коммит `ec8f3f4e679e`
+- Поверх: `PixelOS-AOSP/android_frameworks_base` ветка `seventeen-qpr2`, коммит `8c017a40138e`
 
-- [`e09075dbe`](https://github.com/KimberlyWay/android_frameworks_base/commit/e09075dbe01c39ae0bf0ba69fbbfd3e0c66be805) **BluetoothMidiService/StatementService/PacProcessor/Proxy/CameraExtensionsProxy: Add local RU translation**  
+- [`4f9f7309d`](https://github.com/KimberlyWay/android_frameworks_base/commit/4f9f7309d68e4fa6a28038542e4816262bc556f7) **BluetoothMidiService/StatementService/PacProcessor/Proxy/CameraExtensionsProxy: Add local RU translation**  
   Local RU translation (upstream ships none). Drop once PixelOS/Crowdin ships an official one.
-- [`7a7e46d38`](https://github.com/KimberlyWay/android_frameworks_base/commit/7a7e46d389dc513adc2ba4ddf75e68cfb883a232) **SystemUI: Add BatteryEventService for Intelligence battery widget** (автор: kleidione Freitas)  
+- [`7f7934f82`](https://github.com/KimberlyWay/android_frameworks_base/commit/7f7934f82b582b4c3202ebe37b9926c8a3668ffc) **SystemUI: Add BatteryEventService for Intelligence battery widget** (автор: kleidione Freitas)  
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/jacksproject/android_frameworks_base
-- [`7a1f9cc0a`](https://github.com/KimberlyWay/android_frameworks_base/commit/7a1f9cc0aed3d1a49b94be4030b91a0c53d4327b) **BatteryEventService: Add WakeLock and BATTERY_LEVEL_CHANGED support** (автор: kleidione Freitas)  
+- [`2206f7d98`](https://github.com/KimberlyWay/android_frameworks_base/commit/2206f7d986ea9b822f9a561c064c727841b5bdbc) **BatteryEventService: Add WakeLock and BATTERY_LEVEL_CHANGED support** (автор: kleidione Freitas)  
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/jacksproject/android_frameworks_base
-- [`2eb1d9253`](https://github.com/KimberlyWay/android_frameworks_base/commit/2eb1d9253c2a5a0e9c7bea18c97dfd7365a0c254) **SystemUI: Show charging power and battery temperature on lock screen**  
+- [`f7cdedf82`](https://github.com/KimberlyWay/android_frameworks_base/commit/f7cdedf82ddfd48ce276e458507657f0dd1a5898) **SystemUI: Show charging power and battery temperature on lock screen**  
   Our feature on top of PixelOS, idea and setting key from crDroid/Evolution X "lockscreen_battery_info", reimplemented with the real battery current. Drop if PixelOS ships an equivalent.
 
 ## `kernel/xiaomi/sm8250`
@@ -95,16 +99,26 @@
 ## `packages/apps/Settings`
 
 - Где: [KimberlyWay/android_packages_apps_Settings](https://github.com/KimberlyWay/android_packages_apps_Settings/commits/alioth-17-qpr2) (ветка `alioth-17-qpr2`)
-- Поверх: `PixelOS-AOSP/android_packages_apps_Settings` ветка `seventeen-qpr2`, коммит `b803b39482ca`
+- Поверх: `PixelOS-AOSP/android_packages_apps_Settings` ветка `seventeen-qpr2`, коммит `61a59e5e5746`
 
-- [`1f0c47123`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/1f0c471235b864b7bd9249d33879785a1a0ac3d0) **Settings: Add local RU translation for custom_strings.xml**  
+- [`7b2255f6a`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/7b2255f6a2193410a54a2c36f713b3ecd7e06f1e) **Settings: Add local RU translation for custom_strings.xml**  
   Local RU translation (upstream ships none). Drop once PixelOS/Crowdin ships an official one.
-- [`e7bbe5760`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/e7bbe5760e1380967ac105e33612b96b5f36e6c3) **Settings: Make google's battery widget work** (автор: ReallySnow)  
+- [`5d785e25b`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/5d785e25b243baed2c7c549be9be9faefd47632c) **Settings: Make google's battery widget work** (автор: ReallySnow)  
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/Evolution-X/packages_apps_Settings
-- [`a3e328fd7`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/a3e328fd798e9c77bff728230dcbe7fd18f5d3ef) **Settings: Fix battery widget not updating in real time** (автор: kleidione Freitas)  
+- [`2de3745fc`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/2de3745fc95e160e9465c1f6e557725f217d8728) **Settings: Fix battery widget not updating in real time** (автор: kleidione Freitas)  
   Our patch on top of PixelOS: ported from other AOSP ROMs to make the Settings Intelligence battery widget update in real time and show Bluetooth devices. Drop this commit and take the PixelOS implementation once upstream ships one. Source: https://github.com/Evolution-X/packages_apps_Settings
-- [`80d8a69ec`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/80d8a69ec4caf08336f5f1b3c86bee9f9d9361dc) **Settings: Add lock screen charging details toggle**  
+- [`cde896514`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/cde8965141ec4e5a5f23349b56b22409fc48126f) **Settings: Add lock screen charging details toggle**  
   Our feature on top of PixelOS, pairs with the SystemUI commit "Show charging power and battery temperature on lock screen" in frameworks/base. Drop together with it.
+- [`2623417f0`](https://github.com/KimberlyWay/android_packages_apps_Settings/commit/2623417f0c1c105c5559f42f72d8d59dfab8031e) **Settings: Translate the remaining 17.2 custom strings to Russian**  
+  31 strings added in 17.2 had no Russian text. Drop when PixelOS Crowdin has them.
+
+## `packages/apps/Updater`
+
+- Где: [KimberlyWay/android_packages_apps_Updater](https://github.com/KimberlyWay/android_packages_apps_Updater/commits/alioth-17-qpr2) (ветка `alioth-17-qpr2`)
+- Поверх: `PixelOS-AOSP/android_packages_apps_Updater` ветка `seventeen-qpr2`, коммит `633913364fe8`
+
+- [`82de4dcec`](https://github.com/KimberlyWay/android_packages_apps_Updater/commit/82de4dcecf683d64e3567346e878ee9744045384) **Updater: Load the changelog for updates read from the database**  
+  isAvailableOnline is not stored, so every update observed by the view model reported false and loadChangelog() was never called. Drop when PixelOS fixes it.
 
 ## `packages/modules/Uwb`
 
@@ -133,9 +147,9 @@
 ## `vendor/xiaomi/alioth`
 
 - Где: [KimberlyWay/proprietary_vendor_xiaomi_alioth](https://github.com/KimberlyWay/proprietary_vendor_xiaomi_alioth/commits/alioth-17-qpr2) (ветка `alioth-17-qpr2`)
-- Поверх: `Amiya-project/proprietary_vendor_xiaomi_alioth` ветка `seventeen-qpr2`, коммит `6e342f306bfb`
+- Поверх: `Amiya-project/proprietary_vendor_xiaomi_alioth` ветка `seventeen-qpr2`, коммит `d8dfaa81e0fd`
 
-- [`116b89508`](https://github.com/KimberlyWay/proprietary_vendor_xiaomi_alioth/commit/116b895083d5702f006deea64a4cc5ffc530ab44) **alioth: display: module calibration table (FeatureType 14) in all non-HDR QDCM modes + module LTM config (HDR modes and display_id untouched)**  
+- [`da27ade9f`](https://github.com/KimberlyWay/proprietary_vendor_xiaomi_alioth/commit/da27ade9f82af8eaa05ebaacf54fba9786f88324) **alioth: display: module calibration table (FeatureType 14) in all non-HDR QDCM modes + module LTM config (HDR modes and display_id untouched)**  
   Display calibration measured for this panel. Keep while we want it.
 
 ## `packages/apps/ImsServiceEntitlement`

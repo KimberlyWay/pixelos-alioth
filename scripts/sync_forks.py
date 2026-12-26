@@ -74,22 +74,23 @@ if not DRY:
     ask.write('#!/bin/sh\necho "$GHTOK"\n'); ask.close(); os.chmod(ask.name, 0o700)
 env = {'GIT_ASKPASS': ask.name if ask else '', 'GIT_TERMINAL_PROMPT': '0'}
 
-def ensure_branch(fork, base):
-    """New branch in the fork at the upstream commit, so that only our commits have to be sent."""
+def ensure_base(fork, base, delete=False):
+    """Temporary branch in the fork at the upstream commit (also after a rebase), so that only our commits have to be sent."""
     import urllib.request, urllib.error
-    req = urllib.request.Request(f'https://api.github.com/repos/{ME}/{fork}/git/refs', method='POST',
-                                 data=json.dumps({'ref': f'refs/heads/{BR}', 'sha': base}).encode(),
+    url, name = f'https://api.github.com/repos/{ME}/{fork}/git/refs', 'heads/tmp-sync-base'
+    req = urllib.request.Request(f'{url}/{name}' if delete else url, method='DELETE' if delete else 'POST',
+                                 data=None if delete else json.dumps({'ref': f'refs/{name}', 'sha': base}).encode(),
                                  headers={'Authorization': f'Bearer {tok}', 'User-Agent': 'sync_forks'})
     try:
         urllib.request.urlopen(req, timeout=60).read()
     except urllib.error.HTTPError as e:
-        if b'already exists' not in e.read():
+        if not delete and b'already exists' not in e.read():
             print(f'  {fork}: GitHub does not know the base {base[:9]} (HTTP {e.code})')
 
 
 for f in forks:
     if f['fork'] and not DRY:
-        ensure_branch(f['fork'], f['base'])
+        ensure_base(f['fork'], f['base'])
     if f['fork']:
         refs = [f'refs/heads/{BR}:refs/heads/{BR}']
         if TAG:
@@ -102,6 +103,7 @@ for f in forks:
                                 f'https://github.com/{ME}/{f["fork"]}.git'] + refs,
                                capture_output=True, text=True, env={**os.environ, **env})
             print(f'{f["path"]}: {"OK" if r.returncode == 0 else "FAILED " + r.stderr.strip()[-200:]}')
+            ensure_base(f['fork'], f['base'], delete=True)
     else:
         d = os.path.join(ROOT, PDIR, f['path'].replace('/', '_'))
         os.makedirs(d, exist_ok=True)

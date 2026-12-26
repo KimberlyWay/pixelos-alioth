@@ -5,7 +5,7 @@
   "up": "Amiya-project/android_device_xiaomi_alioth",
   "upbranch": "seventeen",
   "base": "aa7cca0516c989334207570808dce0a348bf4639",
-  "tip": "7e6df68dfe803b9a88a960cf895615f073b78ddc"
+  "tip": "39eb3aad31cb513a46d35b6bcbcb8c20980e6e98"
  },
  {
   "path": "device/xiaomi/alioth-miuicamera",
@@ -13,7 +13,7 @@
   "up": "Amiya-project/android_device_xiaomi_alioth-miuicamera",
   "upbranch": "seventeen",
   "base": "b1259e5a9834193dd5a94d431d64e2528be789fd",
-  "tip": "8c888b2acc1fdc064c908a634668c5d7c00e353f"
+  "tip": "2847930e1f1572b1a248b1c12a73ed156067306b"
  },
  {
   "path": "device/xiaomi/sm8250-common",
@@ -28,8 +28,8 @@
   "fork": "android_frameworks_base",
   "up": "PixelOS-AOSP/android_frameworks_base",
   "upbranch": "seventeen-qpr2",
-  "base": "ec8f3f4e679e4c964840182c1c6fa8b83aa8bca6",
-  "tip": "2eb1d9253c2a5a0e9c7bea18c97dfd7365a0c254"
+  "base": "8c017a40138e42542088ddb5bb898072a6e23735",
+  "tip": "f7cdedf82ddfd48ce276e458507657f0dd1a5898"
  },
  {
   "path": "kernel/xiaomi/sm8250",
@@ -68,8 +68,16 @@
   "fork": "android_packages_apps_Settings",
   "up": "PixelOS-AOSP/android_packages_apps_Settings",
   "upbranch": "seventeen-qpr2",
-  "base": "b803b39482ca3ba43baa95c8d1284805d3864b13",
-  "tip": "80d8a69ec4caf08336f5f1b3c86bee9f9d9361dc"
+  "base": "61a59e5e57465b4f1bda0a3149325f7c7ec7a24d",
+  "tip": "2623417f0c1c105c5559f42f72d8d59dfab8031e"
+ },
+ {
+  "path": "packages/apps/Updater",
+  "fork": "android_packages_apps_Updater",
+  "up": "PixelOS-AOSP/android_packages_apps_Updater",
+  "upbranch": "seventeen-qpr2",
+  "base": "633913364fe8ff46bd46571e98820776610a1ffb",
+  "tip": "82de4dcecf683d64e3567346e878ee9744045384"
  },
  {
   "path": "packages/modules/Uwb",
@@ -100,8 +108,8 @@
   "fork": "proprietary_vendor_xiaomi_alioth",
   "up": "Amiya-project/proprietary_vendor_xiaomi_alioth",
   "upbranch": "seventeen-qpr2",
-  "base": "6e342f306bfbf6cdfe0814583d9ef81f0c3a7726",
-  "tip": "116b895083d5702f006deea64a4cc5ffc530ab44"
+  "base": "d8dfaa81e0fd4f22e92da14feb3b018a2c608eba",
+  "tip": "da27ade9f82af8eaa05ebaacf54fba9786f88324"
  },
  {
   "path": "packages/apps/ImsServiceEntitlement",
