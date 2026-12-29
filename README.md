@@ -1,3 +1,9 @@
+<p><picture>
+  <source media="(max-width: 600px)" srcset="docs/banner-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img src="docs/banner-light.svg" width="100%" alt="PixelOS 17 для POCO F3 (alioth)">
+</picture></p>
+
 # PixelOS 17 для POCO F3 (alioth)
 
 Личная сборка [PixelOS](https://pixelos.net) для POCO F3 / Redmi K40 / Mi 11X (alioth).
@@ -22,10 +28,17 @@ own commits, all listed in [OUR_PATCHES.md](OUR_PATCHES.md).
 - `device/xiaomi/sm8250-common`: `ro.bpf.kver_override=5.15.189` (работает только вместе с предыдущим);
 - `kernel/xiaomi/sm8250`: бэкпорт «binder: frozen notification» из android12-5.10.
 
-⚠️ Тег `alioth-build23` этих коммитов не содержит и **не загружается**. Берите `alioth-build26` или новее.
-Build 25 загрузилась на телефоне 25.12.2026, но в ней падала MIUI-камера; в build 26 это исправлено.
+> [!WARNING]
+> Тег `alioth-build23` этих коммитов не содержит и **не загружается**. Берите `alioth-build26` или новее.
+> Build 25 загрузилась на телефоне 25.12.2026, но в ней падала MIUI-камера; в build 26 это исправлено.
 
 ## Как устроено
+
+<p><picture>
+  <source media="(max-width: 600px)" srcset="docs/steps-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/steps-dark.svg">
+  <img src="docs/steps-light.svg" width="100%" alt="Чистый PixelOS, сверху коммиты [alioth-local], затем тег сборки alioth-buildNN">
+</picture></p>
 
 - Каждый репозиторий с нашими правками — форк upstream под `KimberlyWay`, ветка **`alioth-17`**:
   чистый upstream и сверху только наши коммиты.
